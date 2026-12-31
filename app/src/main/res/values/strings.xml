@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AegisDive</string>
+    <string name="tile_label">AegisDive</string>
+    <string name="accessibility_service_label">AegisDive Controls</string>
+    <string name="accessibility_service_description">Helps you operate or learn apps by voice or text. Strictly blocks banking/UPI apps, never types passwords or OTPs, and pauses before payments, sends, or deletes.</string>
+</resources>

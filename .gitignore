@@ -1,0 +1,44 @@
+# Build outputs
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+build/
+**/build/
+.gradle/
+.kotlin/
+.cxx/
+
+# Local machine & signing secrets (NEVER commit!)
+local.properties
+keystore.properties
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+.env
+.env.*
+secrets/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Test logs / traces / dumps
+*.jsonl
+*.hprof
+captures/
+test-results/
+screenshots/
+
+# Python / Colab local artifacts
+__pycache__/
+*.onnx
+*.tflite
+*.safetensors
+*.gguf
