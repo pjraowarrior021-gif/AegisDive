@@ -31,18 +31,18 @@ object PiiRedactor {
     private val AADHAAR_REGEX = Regex("""\b[2-9][0-9]{3}[\s\-]?[0-9]{4}[\s\-]?[0-9]{4}\b""")
 
     // Payment card candidates: 13-19 digits with optional spaces or dashes (verified with Luhn check!)
-    private val CARD_CANDIDATE_REGEX = Regex("""\b(?:\d[\s\-]?){13,19}\b""")
+    private val CARD_CANDIDATE_REGEX = Regex("""\b\d(?:[\s\-]?\d){12,18}\b""")
 
     // OTP / verification codes near OTP context words (English + Hinglish/Hindi)
     private val OTP_CONTEXT_REGEX = Regex(
-        """(?i)((?:otp|one[\s\-]?time\s*password|verification\s*code|security\s*code|login\s*code|cvv|cvc|mpin|upi\s*pin|pin|passcode|ओटीपी|पिन)\s*(?:is|hai|:|-|=|\s){0,4})(\d{3,8})\b"""
+        """(?i)((?:otp|one[\s\-]?time\s+password|verification\s+code|security\s+code|login\s+code|cvv|cvc|mpin|upi\s+pin|pin|passcode|ओटीपी|पिन)(?:[\s:\-=]{0,4}(?:is|hai))?[\s:\-=]{0,4})(\d{3,8})\b"""
     )
 
     // Standalone email addresses
     private val EMAIL_REGEX = Regex("""(?i)\b[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}\b""")
 
     // Indian mobile numbers (+91 or 10 digits starting 6-9)
-    private val IN_PHONE_REGEX = Regex("""(?:\+91[\s\-]?|0)?\b[6-9]\d{4}[\s\-]?\d{5}\b""")
+    private val IN_PHONE_REGEX = Regex("""(?<!\w)(?:\+91[\s\-]?|0)?[6-9]\d{4}[\s\-]?\d{5}\b""")
 
     // IFSC bank code: 4 uppercase letters + 0 + 6 alphanumeric
     private val IFSC_REGEX = Regex("""\b[A-Z]{4}0[A-Z0-9]{6}\b""")
